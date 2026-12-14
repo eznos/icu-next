@@ -8,14 +8,13 @@ import CircleRoundedIcon from '@mui/icons-material/CircleRounded'
 import {
  Avatar,
  Box,
- Button,
  IconButton,
  Stack,
  Tooltip,
  Typography,
 } from '@mui/material'
 import dayjs from 'dayjs'
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 export function HeaderBar() {
  const t = useTranslationsNext('navBar')
@@ -96,7 +95,6 @@ export function HeaderBar() {
     >
      {isMounted ? dayjs(now).format('YYYY-MM-DD HH:mm:ss') : ''}
     </Typography>
-    <ButtonChangeLocale />
     <ThemeModeSwitch />
 
     {user && (
@@ -173,33 +171,5 @@ export function HeaderBar() {
     </Tooltip>
    </Stack>
   </Box>
- )
-}
-
-const ButtonChangeLocale = () => {
- const t = useTranslationsNext('language')
- const router = useRouter()
-
- // 🌟 3. เปลี่ยนจาก window.location.pathname มาใช้ usePathname()
- const currentPath = usePathname()
-
- const changeLocale = (newLocale: string) => {
-  // ดักไว้ก่อนเผื่อ currentPath ยังโหลดไม่เสร็จ
-  if (!currentPath) return
-
-  const newPath = currentPath.replace(/^\/(th|en)/, `/${newLocale}`)
-  router.push(newPath)
- }
-
- return (
-  <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
-   <Tooltip placement='auto' title={t('changeLanguage')}>
-    <Button
-     onClick={() => changeLocale(currentPath?.startsWith('/en') ? 'th' : 'en')}
-    >
-     {t('en')}
-    </Button>
-   </Tooltip>
-  </Stack>
  )
 }

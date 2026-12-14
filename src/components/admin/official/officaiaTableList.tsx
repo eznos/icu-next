@@ -50,13 +50,23 @@ export const OfficialTableList = ({
       <Box>
        <Typography
         variant='body2'
-        sx={{ fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}
+        sx={{
+         fontWeight: 700,
+         color: 'text.primary',
+         fontSize: '0.9375rem',
+         lineHeight: 1.35,
+        }}
        >
         {row.fullName}
        </Typography>
        <Typography
         variant='caption'
-        sx={{ color: '#64748B', display: 'block', mt: 0.25 }}
+        sx={{
+         color: 'text.secondary',
+         display: 'block',
+         mt: 0.25,
+         fontSize: '0.78rem',
+        }}
        >
         เพศ: {row.gender || '-'} | อายุ: {row.age ? `${row.age} ปี` : '-'}
        </Typography>
@@ -73,11 +83,29 @@ export const OfficialTableList = ({
     <Box>
      <Typography
       variant='body2'
-      sx={{ fontWeight: 600, mb: 0.5, lineHeight: 1.3 }}
+      sx={{
+       fontWeight: 600,
+       color: 'text.primary',
+       fontSize: '0.9rem',
+       mb: 0.5,
+       lineHeight: 1.35,
+      }}
      >
       {row.position || '-'}
      </Typography>
-     <Chip label={row.competencyLevel || 'Competent'} />
+     <Chip
+      label={row.competencyLevel || 'Competent'}
+      size='small'
+      sx={{
+       height: 24,
+       fontSize: '0.75rem',
+       fontWeight: 600,
+       bgcolor: 'action.selected',
+       color: 'text.primary',
+       border: '1px solid',
+       borderColor: 'divider',
+      }}
+     />
     </Box>
    ),
   },
@@ -103,7 +131,7 @@ export const OfficialTableList = ({
      <Box>
       <Typography
        variant='body2'
-       sx={{ fontWeight: 700, color: '#0F172A', mb: 0.25 }}
+       sx={{ fontWeight: 700, color: 'text.primary', fontSize: '0.9rem', mb: 0.25 }}
       >
        {row.licenseNumber || '-'}
       </Typography>
@@ -112,7 +140,7 @@ export const OfficialTableList = ({
       >
        <Typography
         variant='caption'
-        sx={{ color: '#64748B', fontSize: '0.78rem' }}
+        sx={{ color: 'text.secondary', fontSize: '0.78rem' }}
        >
         หมดอายุ: {formattedExpiry}
        </Typography>
@@ -165,10 +193,10 @@ export const OfficialTableList = ({
    width: 170,
    renderCell: (row) => (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-     <LocalPhoneRoundedIcon sx={{ fontSize: 17, color: '#64748B' }} />
+     <LocalPhoneRoundedIcon sx={{ fontSize: 17, color: 'text.secondary' }} />
      <Typography
       variant='body2'
-      sx={{ fontWeight: 600, color: '#334155', letterSpacing: 0.2 }}
+      sx={{ fontWeight: 600, color: 'text.primary', letterSpacing: 0.2 }}
      >
       {row.phoneNumber || '-'}
      </Typography>
@@ -185,7 +213,11 @@ export const OfficialTableList = ({
      size='small'
      startIcon={
       <PictureAsPdfIcon
-       sx={{ fontSize: '15px !important', color: '#DC2626' }}
+       sx={{
+        fontSize: '15px !important',
+        color: (theme) =>
+         theme.palette.mode === 'dark' ? '#FCA5A5' : '#DC2626',
+       }}
       />
      }
      onClick={(e) => {
@@ -202,19 +234,29 @@ export const OfficialTableList = ({
       py: 0.35,
       fontSize: '0.75rem',
       fontWeight: 600,
-      color: '#DC2626',
-      bgcolor: '#FEF2F2',
-      borderColor: '#FECDD3',
+      color: (theme) =>
+       theme.palette.mode === 'dark' ? '#FCA5A5' : '#B91C1C',
+      bgcolor: (theme) =>
+       theme.palette.mode === 'dark'
+        ? 'rgba(239, 68, 68, 0.12)'
+        : '#FEF2F2',
+      borderColor: (theme) =>
+       theme.palette.mode === 'dark'
+        ? 'rgba(248, 113, 113, 0.35)'
+        : '#FECDD3',
       boxShadow: 'none',
       '&:hover': {
-       bgcolor: '#FEE2E2',
+       bgcolor: (theme) =>
+        theme.palette.mode === 'dark'
+         ? 'rgba(239, 68, 68, 0.2)'
+         : '#FEE2E2',
        borderColor: '#FDA4AF',
        boxShadow: 'none',
       },
       '&.Mui-disabled': {
-       bgcolor: '#F8FAFC',
-       borderColor: '#E2E8F0',
-       color: '#94A3B8',
+       bgcolor: 'transparent',
+       borderColor: 'divider',
+       color: 'text.disabled',
       },
      }}
     >
@@ -232,8 +274,8 @@ export const OfficialTableList = ({
       size='small'
       onClick={() => onRowClick?.(row, 'edit')}
       sx={{
-       color: '#64748B',
-       '&:hover': { color: '#0da176', bgcolor: '#F1F5F9' },
+       color: 'text.secondary',
+       '&:hover': { color: 'primary.main', bgcolor: 'action.hover' },
       }}
      >
       <EditOutlinedIcon sx={{ fontSize: 18 }} />
@@ -242,8 +284,8 @@ export const OfficialTableList = ({
       size='small'
       onClick={() => onRowClick?.(row, 'delete')}
       sx={{
-       color: '#64748B',
-       '&:hover': { color: '#EF4444', bgcolor: '#FEF2F2' },
+       color: 'text.secondary',
+       '&:hover': { color: 'error.main', bgcolor: 'action.hover' },
       }}
      >
       <DeleteOutlineIcon sx={{ fontSize: 18 }} />

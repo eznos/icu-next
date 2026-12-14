@@ -44,10 +44,19 @@
     },
     "login": {
         "title": "Sign in",
+        "systemTitle": "HR & Patient Management",
+        "hospital": "Chaiyaphum Hospital",
+        "usernameLabel": "Username (name is accepted)",
+        "usernamePlaceholder": "e.g. Nurse Somsri Rakdee",
+        "passwordLabel": "Staff password",
+        "passwordPlaceholder": "System password (1234)",
+        "wardLabel": "Ward / Department",
         "username": "Username",
         "password": "Password",
         "ward": "Ward / Department",
-        "submit": "Login",
+        "submit": "Sign in",
+        "submitting": "Signing in...",
+        "footer": "Nursing information system for critical care units · Chaiyaphum Hospital",
         "menu": {
             "forgotPassword": "Forgot Password?",
             "register": "Register"

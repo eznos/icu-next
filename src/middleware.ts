@@ -33,11 +33,7 @@ export default function middleware(req: NextRequest) {
  const pathnameLocale = routing.locales.find(
   (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
  )
- const cookieLocale = req.cookies.get('NEXT_LOCALE')?.value
- const currentLocale =
-  pathnameLocale ||
-  (routing.locales.includes(cookieLocale as any) ? cookieLocale : null) ||
-  routing.defaultLocale
+ const currentLocale = pathnameLocale || routing.defaultLocale
 
  const pathWithoutLocale =
   pathname.replace(new RegExp(`^/(${routing.locales.join('|')})`), '') || '/'

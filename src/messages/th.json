@@ -44,10 +44,19 @@
     },
     "login": {
         "title": "เข้าสู่ระบบ",
+        "systemTitle": "ระบบ HR & บริหารหอผู้ป่วย",
+        "hospital": "โรงพยาบาลชัยภูมิ (Chaiyaphum Hospital)",
+        "usernameLabel": "ชื่อผู้ใช้งาน (ระบุชื่อได้)",
+        "usernamePlaceholder": "เช่น พว.สมศรี รักดี",
+        "passwordLabel": "รหัสผ่านสำหรับเจ้าหน้าที่",
+        "passwordPlaceholder": "รหัสผ่านเข้าใช้ระบบ (1234)",
+        "wardLabel": "หน่วยงาน / หอผู้ป่วย",
         "username": "ชื่อผู้ใช้",
         "password": "รหัสผ่าน",
         "ward": "หน่วยงาน / หอผู้ป่วย (Ward)",
         "submit": "เข้าสู่ระบบ",
+        "submitting": "กำลังเข้าสู่ระบบ...",
+        "footer": "ระบบสารสนเทศการพยาบาล หอผู้ป่วยวิกฤต · โรงพยาบาลชัยภูมิ",
         "menu": {
             "forgotPassword": "ลืมรหัสผ่าน?",
             "register": "ลงทะเบียน"
